@@ -15,12 +15,14 @@ const config: Config = {
         'funnel-sans': ['var(--font-funnel-sans)', 'system-ui', 'sans-serif'],
       },
       colors: {
-        primary: '#1e40af',         // e.g., Tailwind blue-800
-        secondary: '#9333ea',       // e.g., Tailwind purple-600
-        accent: '#f59e0b',          // e.g., Tailwind amber-500
-        muted: '#64748b',           // grayish-blue
-        'brand-dark': '#0f172a',    // dark background
-        'brand-light': '#f8fafc',   // light background
+        // Ticketchain brand (updated)
+        background: '#28587B',  // base background
+        primary: '#EEEEFF',     // headers / primary text
+        secondary: '#7F7CAF',   // buttons / highlights
+        accent: '#9FB4C7',      // links / icons
+        muted: '#9FB4C7',       // subdued text
+        'brand-dark': '#28587B',
+        'brand-light': '#EEEEFF',
       },
       screens: {
         'sm': '640px',    // Default Tailwind 'sm'

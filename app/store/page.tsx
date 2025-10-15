@@ -189,7 +189,7 @@ export default function Faucet() {
   }, [signer, storeSuccess]);
 
     return (
-        <div className="min-h-screen bg-white-pattern">
+        <div className="min-h-screen" style={{ backgroundColor: '#28587B' }}>
             {/* Hero/Header */}
             <section className="min-h-screen flex flex-col justify-between pb-10 md:pb-20">
                 <div className="flex justify-between items-center pt-20 md:pt-32 container mx-auto px-4 md:px-16 ">
@@ -207,7 +207,7 @@ export default function Faucet() {
                             <WalletConnect />
                         ) : (
                             <div className="flex items-center space-x-2">
-                                <span className="font-funnel-display text-xl text-gray-600">
+                                <span className="font-funnel-display text-xl" style={{ color: 'rgba(0,255,213,0.7)' }}>
                                     Hello, {address?.slice(0, 6)}...{address?.slice(-4)} 👋
                                 </span>
                             </div>
@@ -220,7 +220,7 @@ export default function Faucet() {
                     <div className="flex-1 flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16 px-4">
                         {/* Upload & Store Section */}
                         <div className="flex flex-col items-center space-y-4 w-full lg:w-1/2">
-                            <h2 className="font-funnel-display text-2xl font-bold text-black mb-4">
+                            <h2 className="font-funnel-display text-2xl font-bold mb-4" style={{ color: '#00ffd5' }}>
                                 Upload & Store Image
                             </h2>
                             <div className="relative">
@@ -236,34 +236,35 @@ export default function Faucet() {
                                     htmlFor="file-upload"
                                     className={`flex flex-col items-center justify-center w-96 h-64 border-2 border-dashed rounded-lg transition-colors cursor-pointer ${
                                         isUploading 
-                                            ? 'border-blue-400 bg-blue-50' 
-                                            : 'border-gray-300 bg-white hover:border-gray-400'
+                                            ? 'border-[#ff00c8] bg-[#141414]' 
+                                            : 'border-[#222] bg-[#0f0f0f] hover:border-[#333]'
                                     }`}
                                 >
                                     <div className="flex flex-col items-center space-y-3">
                                         {isUploading ? (
                                             <div className="flex flex-col items-center space-y-2">
-                                                <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
-                                                <p className="text-sm text-blue-600 font-funnel-display">
+                                                <div className="w-8 h-8 border-4 border-[#ff00c8]/30 border-t-[#ff00c8] rounded-full animate-spin"></div>
+                                                <p className="text-sm font-funnel-display" style={{ color: '#ff00c8' }}>
                                                     Uploading... {uploadProgress.toFixed(0)}%
                                                 </p>
                                             </div>
                                         ) : uploadedFile ? (
                                             <div className="flex flex-col items-center space-y-2">
-                                                <svg className="w-12 h-12 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <svg className="w-12 h-12" style={{ color: '#00ffd5' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                                                 </svg>
-                                                <p className="text-sm text-green-600 font-funnel-display">
+                                                <p className="text-sm font-funnel-display" style={{ color: '#00ffd5' }}>
                                                     Upload successful!
                                                 </p>
-                                                <p className="text-xs text-gray-500 font-funnel-display">
+                                                <p className="text-xs font-funnel-display" style={{ color: 'rgba(0,255,213,0.7)' }}>
                                                     IPFS Hash: {uploadedFile.data.Hash.slice(0, 10)}...
                                                 </p>
                                             </div>
                                         ) : (
                                             <>
                                                 <svg
-                                                    className="w-12 h-12 text-gray-400"
+                                                    className="w-12 h-12"
+                                                    style={{ color: '#ffd500' }}
                                                     fill="none"
                                                     stroke="currentColor"
                                                     viewBox="0 0 24 24"
@@ -276,13 +277,13 @@ export default function Faucet() {
                                                     />
                                                 </svg>
                                                 <div className="text-center">
-                                                    <p className="text-lg font-semibold text-gray-700 font-funnel-display">
+                                                    <p className="text-lg font-semibold font-funnel-display" style={{ color: '#00ffd5' }}>
                                                         Upload a photo
                                                     </p>
-                                                    <p className="text-sm text-gray-500 font-funnel-display">
+                                                    <p className="text-sm font-funnel-display" style={{ color: 'rgba(0,255,213,0.7)' }}>
                                                         Drag and drop or click to browse
                                                     </p>
-                                                    <p className="text-xs text-gray-400 font-funnel-display mt-1">
+                                                    <p className="text-xs font-funnel-display mt-1" style={{ color: '#9ca3af' }}>
                                                         PNG, JPG up to 10MB
                                                     </p>
                                                 </div>
@@ -292,20 +293,21 @@ export default function Faucet() {
                                 </label>
                             </div>
                             {uploadError && (
-                                <p className="text-sm text-red-600 font-funnel-display mt-2">
+                                <p className="text-sm font-funnel-display mt-2" style={{ color: '#ff4d4d' }}>
                                     {uploadError}
                                 </p>
                             )}
                             {uploadedFile && (
                                 <div className="mt-4 space-y-3">
-                                    <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
-                                        <p className="text-sm text-green-800 font-funnel-display">
-                                            File uploaded to IPFS! 
+                                    <div className="p-3 rounded-lg" style={{ backgroundColor: '#10201c', border: '1px solid #1e1e1e' }}>
+                                        <p className="text-sm font-funnel-display" style={{ color: '#00ffd5' }}>
+                                            File uploaded to IPFS!
                                             <a 
                                                 href={`https://gateway.lighthouse.storage/ipfs/${uploadedFile.data.Hash}`}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="ml-2 text-blue-600 hover:underline"
+                                                className="ml-2 hover:underline"
+                                                style={{ color: '#ffd500' }}
                                             >
                                                 View file
                                             </a>
@@ -317,15 +319,11 @@ export default function Faucet() {
                                         <button
                                             onClick={handleStore}
                                             disabled={isStoring || !isConnected || !isMatching}
-                                            className={`px-6 py-3 rounded-lg font-funnel-display font-semibold transition-colors ${
-                                                isStoring || !isConnected || !isMatching
-                                                    ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                                                    : 'bg-blue-600 text-white hover:bg-blue-700'
-                                            }`}
+                                            className={`btn-primary ${isStoring || !isConnected || !isMatching ? 'opacity-60 cursor-not-allowed' : ''}`}
                                         >
                                             {isStoring ? (
                                                 <div className="flex items-center space-x-2">
-                                                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                                                    <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin"></div>
                                                     <span>Storing...</span>
                                                 </div>
                                             ) : (
@@ -334,14 +332,14 @@ export default function Faucet() {
                                         </button>
                                         
                                         {storeError && (
-                                            <p className="text-sm text-red-600 font-funnel-display">
+                                            <p className="text-sm font-funnel-display" style={{ color: '#ff4d4d' }}>
                                                 {storeError}
                                             </p>
                                         )}
                                         
                                         {storeSuccess && (
-                                            <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
-                                                <p className="text-sm text-green-800 font-funnel-display">
+                                            <div className="p-3 rounded-lg" style={{ backgroundColor: '#10201c', border: '1px solid #1e1e1e' }}>
+                                                <p className="text-sm font-funnel-display" style={{ color: '#00ffd5' }}>
                                                     ✅ Successfully stored on blockchain!
                                                 </p>
                                             </div>
@@ -353,20 +351,20 @@ export default function Faucet() {
 
                         {/* Read & Display Section */}
                         <div className="flex flex-col items-center space-y-4 w-full lg:w-1/2">
-                            <h2 className="font-funnel-display text-2xl font-bold text-black mb-4">
+                            <h2 className="font-funnel-display text-2xl font-bold mb-4" style={{ color: '#00ffd5' }}>
                                 Stored Image
                             </h2>
                             <div className="w-full max-w-md">
                                 {isReading && (
                                     <div className="flex items-center justify-center space-x-2 py-8">
-                                        <div className="w-6 h-6 border-2 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
-                                        <span className="text-blue-600 font-funnel-display">Loading stored image...</span>
+                                        <div className="w-6 h-6 border-2 border-[#ff00c8]/30 border-t-[#ff00c8] rounded-full animate-spin"></div>
+                                        <span className="font-funnel-display" style={{ color: '#ff00c8' }}>Loading stored image...</span>
                                     </div>
                                 )}
 
                                 {readError && (
-                                    <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
-                                        <p className="text-sm text-red-600 font-funnel-display">{readError}</p>
+                                    <div className="p-4 rounded-lg" style={{ backgroundColor: '#2a1010', border: '1px solid #3a1a1a' }}>
+                                        <p className="text-sm font-funnel-display" style={{ color: '#ff4d4d' }}>{readError}</p>
                                     </div>
                                 )}
 
@@ -378,7 +376,7 @@ export default function Faucet() {
 
                                 {storedImageUrl && !isReading && (
                                     <div className="space-y-3">
-                                        <div className="border-2 border-gray-200 rounded-lg overflow-hidden">
+                                        <div className="border-2 rounded-lg overflow-hidden" style={{ borderColor: '#1e1e1e' }}>
                                             <img
                                                 src={storedImageUrl}
                                                 alt="Stored image from blockchain"
@@ -393,7 +391,7 @@ export default function Faucet() {
                                 )}
 
                                 {!isReading && !storedImageUrl && !readError && (
-                                    <div className="p-8 text-center text-gray-500">
+                                    <div className="p-8 text-center" style={{ color: 'rgba(0,255,213,0.6)' }}>
                                         <p className="font-funnel-display">No image stored on blockchain</p>
                                         <p className="text-sm mt-2">Upload and store an image to see it here</p>
                                     </div>

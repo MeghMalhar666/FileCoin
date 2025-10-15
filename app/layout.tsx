@@ -4,6 +4,7 @@ import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import "./globals.css";
 import { ContextProvider } from ".";
 import ReactQueryProvider from "./ReactQueryProvider";
+import Header from "@/components/header";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 const geistMono = Geist_Mono({
@@ -21,10 +22,9 @@ const funnelSans = Funnel_Sans({
   weight: ["300", "400", "500", "600", "700", "800"],
 });
 
-// Websit Config
 export const metadata: Metadata = {
-  title: "FIL-B",
-  description: "Made with love by Team FIL-B",
+  title: "Ticketchain",
+  description: "Decentralized tickets on Filecoin + NFTs",
 };
 
 export default function RootLayout({
@@ -34,11 +34,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geist.variable} ${geistMono.variable} ${funnelDisplay.variable} ${funnelSans.variable} font-sans`}
-      >
+      <body className={`${geist.variable} ${geistMono.variable} ${funnelDisplay.variable} ${funnelSans.variable} font-sans antialiased min-h-screen`}>
         <ReactQueryProvider>
-          <ContextProvider>{children}</ContextProvider>
+          <ContextProvider>
+            <Header />
+            <main className="pt-16">{children}</main>
+          </ContextProvider>
         </ReactQueryProvider>
       </body>
     </html>
